@@ -1,6 +1,6 @@
 # FinVision
 
-A responsive trading and portfolio dashboard prototype. Market prices, news, and trading actions are simulated locally; the app does not connect to a brokerage or a real market data provider.
+FinVision is a responsive, multi-page trading and portfolio dashboard prototype. Prices, OHLCV candles, and news are realistic-looking local simulations; it does not connect to a brokerage or a real market data provider.
 
 ## Run locally
 
@@ -9,43 +9,69 @@ npm install
 npm run dev
 ```
 
-Create a production bundle with `npm run build` and preview it with `npm run preview`. `npm run lint` runs Oxlint. Start the component catalog with `npm run storybook` or create its static build with `npm run build-storybook`.
+Use the scripts below to validate changes and build the app:
 
-## Current features
+```bash
+npm run lint
+npm run test:coverage
+npx playwright install chromium
+npm run test:e2e
+npm run build
+npm run build-storybook
+npm run lighthouse
+```
 
-- Overview with simulated live price updates, portfolio totals, allocation, positions, and market headlines.
-- Interactive OHLCV candlestick chart with volume bars, symbol selection, range controls, zoom, pan, and crosshair details.
-- Portfolio page with locally persisted add/remove position actions, weighted average cost, and CSV export.
-- Watchlist page with add/remove symbols; preferences are stored in the browser.
-- Market news page with TanStack Query pagination and loading/error feedback. Its stories are mock data.
-- Dark, light, and high contrast themes; responsive sidebar drawer for small screens.
-- Keyboard-operable portfolio/watchlist dialogs with input constraints and focus trapping.
-- Storybook catalog for shared button variants and the candlestick chart, with Autodocs and accessibility addon support.
+`npm run test:e2e` starts its own local Vite server. `npm run lighthouse` builds and audits a desktop preview, then asserts the configured performance and accessibility score floors. Test and audit artifacts are uploaded by GitHub Actions on pushes and pull requests.
 
-## Design tokens
+## Features
 
-Theme colors, spacing, typography, border radii, and elevation are centralized in [`src/styles/tokens.css`](src/styles/tokens.css). See [`docs/design-tokens.md`](docs/design-tokens.md) for the token groups and theme behavior.
+- Overview with simulated live market ticker, portfolio totals, allocation, positions, and latest market headlines.
+- Interactive candlestick and volume chart with time-range selection, crosshair, zoom, and pan.
+- Portfolio holdings with weighted average cost, add/remove actions, allocation, and CSV export.
+- Watchlist with add/remove symbols and URL-shareable chart symbol selection.
+- Paginated mock market-news feed with loading, retry, and end-of-feed states.
+- Dark, light, and high-contrast themes; responsive mobile navigation drawer.
+- Validated position/watchlist dialog with keyboard focus management.
+- Storybook component catalog for button variants and market chart.
 
 ## Architecture
 
 ```mermaid
-flowchart LR
-  UI[React pages and components] --> ROUTER[React Router]
-  UI --> QUERY[TanStack Query: mock market and news queries]
-  UI --> STORE[Zustand: theme, watchlist, simulated prices]
-  STORE --> LOCAL[Browser local storage]
-  UI --> TOKENS[CSS custom property themes]
+flowchart TD
+  Shell[App shell and React Router] --> Pages[Lazy-loaded market pages]
+  Pages --> Components[Shared cards, tables, dialogs, and chart]
+  Components --> Tokens[CSS Modules and design tokens]
+  Shell --> Query[TanStack Query: simulated market and news]
+  Shell --> Store[Zustand: theme, watchlist, portfolio]
+  Store --> Storage[Browser local storage]
 ```
 
-`src/App.tsx` currently contains the shell and page views. Chart rendering is isolated in `src/components/MarketChart.tsx`; shared buttons are in `src/components/Button.tsx`; market fixtures and types live in `src/data/market.ts`; shared client state lives in `src/store/useFinanceStore.ts`.
+- `src/App.tsx` owns the app shell, navigation, simulated market ticker, and modal lifecycle.
+- `src/pages/MarketPages.tsx` contains the route views and is lazy-loaded as a separate bundle.
+- `src/components/MarketChart.tsx` renders OHLCV data with Lightweight Charts.
+- `src/data/market.ts` contains typed market fixtures; `src/data/portfolio.ts` contains portfolio calculations and CSV formatting.
+- `src/store/useFinanceStore.ts` holds persisted theme, portfolio, and watchlist state.
+- `src/styles/tokens.css` is the central source for theme colors, spacing, typography, radii, and elevation.
 
-## Component catalog
+The system overview and token reference are in [`docs/architecture.md`](docs/architecture.md) and [`docs/design-tokens.md`](docs/design-tokens.md).
 
-Storybook documents the shared Button variants and MarketChart. Component stories include accessibility checks through the Storybook a11y addon. To add a component, create a `*.stories.tsx` file beside `src/stories` and cover each public variant.
+## Storybook
+
+Run `npm run storybook` for local component docs or `npm run build-storybook` to export `storybook-static/`. Stories document button variants and the market chart; Storybook accessibility checks are configured to fail on detected violations. CI publishes the static export as a workflow artifact.
+
+## Testing and reports
+
+- Vitest covers portfolio calculations/CSV handling and Zustand portfolio/theme/watchlist actions. Current configured coverage floor is 100% statements, functions, and lines; branches are at least 70%.
+- Playwright covers portfolio add flow, theme switching, URL symbol selection, route rendering at 375/768/1440 widths, overflow, and axe WCAG checks.
+- Lighthouse CI audits the desktop preview and stores the HTML/JSON report in the CI artifact.
+- The local verification record is [`docs/audits/verification.md`](docs/audits/verification.md). A browser-based report is only marked complete after Chromium checks run successfully in CI.
+
+## Deployment
+
+The repository includes `vercel.json` for a Vite production build and SPA route fallback. Import the GitHub repository into Vercel; the project uses `npm run build` and publishes `dist/`. Pushes to the connected main branch trigger a production deployment.
 
 ## Notes
 
-- The project was scaffolded with the current Vite template, so the installed versions may be newer than the versions named in the project brief.
-- The current chart is rendered with SVG and CSS; market/news are simulation fixtures. No API keys or environment variables are required.
-- Storybook is configured with docs, accessibility, and Vitest story integration. The Playwright browser binary did not install automatically; run `npx playwright install chromium` before running browser-based checks.
-- Playwright end-to-end coverage, Vitest coverage reports, Lighthouse results, and the recorded demo are still outstanding; do not treat a successful production build as evidence that those deliverables passed.
+- No API keys or environment variables are required.
+- Chart, market ticker, news, and trade actions are demonstration simulations only.
+- The recorded five-minute presentation is a human-created deliverable and is not generated by the build pipeline.

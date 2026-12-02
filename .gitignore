@@ -16,6 +16,9 @@ dist-ssr
 !.env.example
 .vercel
 coverage
+playwright-report
+test-results
+reports/lighthouse
 
 # Editor directories and files
 .vscode/*
