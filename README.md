@@ -31,7 +31,10 @@ npm run lighthouse
 - Watchlist with add/remove symbols and URL-shareable chart symbol selection.
 - Paginated mock market-news feed with loading, retry, and end-of-feed states.
 - Dark, light, and high-contrast themes; responsive mobile navigation drawer.
-- Validated position/watchlist dialog with keyboard focus management.
+- Validated position/watchlist dialog with keyboard focus trapping, Escape dismissal, initial focus, and focus restoration.
+- App-level React error boundary with a reload recovery action.
+- Accessible skeleton loading fallback for lazy-loaded dashboard routes.
+- Virtualized watchlist rows using TanStack Virtual for efficient long lists.
 - Storybook component catalog for button variants and market chart.
 
 ## Architecture
