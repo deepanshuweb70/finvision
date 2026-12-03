@@ -3,6 +3,14 @@
 Date: 2026-12-03  
 Scope: FinVision web dashboard routes (Overview, Portfolio, Watchlist, Market news), theme variants, navigation, and position/watchlist dialogs.
 
+## Recent accessibility improvements (2026-12-03)
+
+- Added a visible-on-focus skip link to jump directly to the main content landmark.
+- Added a stable `#main-content` target and made the main landmark programmatically focusable.
+- Strengthened the global `:focus-visible` outline to 3px with offset.
+- Added `prefers-reduced-motion: reduce` overrides for animation, transitions, and scrolling.
+- Added forced-colors focus styling and minimum 24px coarse-pointer targets for common controls. These source changes are not a substitute for manual verification in target browsers.
+
 ## Evidence available
 
 - Automated Playwright axe checks are part of GitHub Actions. CI run #19 passed all steps, including End-to-end and accessibility checks.
