@@ -57,7 +57,7 @@ The system overview and token reference are in [`docs/architecture.md`](docs/arc
 
 ## Storybook
 
-Run `npm run storybook` for local component docs or `npm run build-storybook` to export `storybook-static/`. Stories document button variants and the market chart; Storybook accessibility checks are configured to fail on detected violations. CI publishes the static export as a workflow artifact.
+Run `npm run storybook` for local component docs or `npm run build-storybook` to export `storybook-static/`. Stories document button variants and the market chart; Storybook accessibility checks are configured to fail on detected violations. The static Storybook is also hosted at https://finvision-storybook.vercel.app, with the build export retained as a CI artifact.
 
 ## Testing and reports
 
