@@ -13,9 +13,9 @@
   --color-text: #e8edf6;
   --color-muted: #a6b3c4;
   --color-subtle: #94a3b8;
-  --color-accent: #285fc7;
-  --color-on-accent: #fff;
-  --color-accent-soft: rgba(40, 95, 199, .14);
+  --color-accent: #8fb4ff;
+  --color-on-accent: #071326;
+  --color-accent-soft: rgba(143, 180, 255, .16);
   --color-positive: #21c78a;
   --color-positive-soft: rgba(33, 199, 138, .12);
   --color-negative: #ff6577;
