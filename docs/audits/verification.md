@@ -11,7 +11,7 @@ Last verified: 2026-12-03.
 | Vitest coverage | Pass | 6 tests; 100% statements/functions/lines and 90% branches, as recorded by the coverage run. |
 | Playwright E2E | Pass | CI run #7 completed successfully, including portfolio/theme/symbol flows and responsive viewport checks. |
 | Automated accessibility scan | Pass | Playwright axe checks completed in CI. This is automated evidence, not a substitute for a documented manual WCAG 2.1 AA audit. |
-| Storybook static build | Pass | `npm run build-storybook`; static export is uploaded as a GitHub Actions artifact. A separately hosted public Storybook URL is not configured. |
+| Storybook static build and hosting | Pass | Static export is uploaded as a CI artifact and hosted at https://finvision-storybook.vercel.app. |
 | Lighthouse desktop | Pass | CI Lighthouse report: Performance 100, Accessibility 100, Best Practices 96, SEO 91 (reported best run). |
 | Vercel production deployment | Ready | https://finvision-eight.vercel.app — production deployment for commit `678d8f13e4b1ab93ad7c268808b3e6d8b78c7dd1`. |
 | Architecture and design tokens | Present | `docs/architecture.md`, `docs/design-tokens.md`, and README architecture overview. |
