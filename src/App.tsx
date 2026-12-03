@@ -47,6 +47,7 @@ function AppShell() {
 
   return (
     <div className={styles.appShell}>
+      <a className="skip-link" href="#main-content">Skip to main content</a>
       <aside className={`${styles.sidebar} ${menuOpen ? styles.sidebarOpen : ''}`}>
         <a className={styles.brand} href="/" aria-label="FinVision home"><span className={styles.brandIcon}><Activity size={19} strokeWidth={2.5} /></span><span>fin<span>vision</span></span></a>
         <div className={styles.workspace}><span className={styles.workspaceMark}>F</span><span><b>FinVision Pro</b><small>Personal workspace</small></span><ChevronDown size={15} /></div>
@@ -60,7 +61,7 @@ function AppShell() {
       <div className={styles.mainColumn}>
         <div className={styles.ticker} aria-label="Live market prices"><span className={styles.liveDot} /> LIVE MARKET <span className={styles.tickerDivider} />{liveAssets.slice(0, 5).map((asset) => <span key={asset.symbol} className={styles.tickerItem}><b>{asset.symbol}</b> {money(asset.price)} <i className={asset.change >= 0 ? styles.positive : styles.negative}>{asset.change >= 0 ? '▲' : '▼'} {Math.abs(asset.changePercent).toFixed(2)}%</i></span>)}</div>
         <header className={styles.topbar}><button className={`${styles.iconButton} ${styles.mobileMenu}`} aria-label="Open navigation" onClick={() => setMenuOpen(true)}><Menu size={19} /></button><div className={styles.breadcrumb}><span>Workspace</span><b>/</b>{navItems.find((item) => item.to === location.pathname)?.label ?? 'Overview'}</div><label className={styles.searchBox}><Search size={16} /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search symbols or companies..." aria-label="Search market assets" /><kbd>⌘ K</kbd>{search && <div className={styles.searchResults}>{matchedAssets.length ? matchedAssets.map((asset) => <button key={asset.symbol} onClick={() => { setSelected(asset.symbol); navigate(`/?symbol=${asset.symbol}`); setSearch('') }}><b>{asset.symbol}</b><span>{asset.name}</span><small>{money(asset.price)}</small></button>) : <p>No matching assets</p>}</div>}</label><button className={styles.iconButton} aria-label={`Change theme, current ${theme}`} onClick={setNextTheme}>{theme === 'light' ? <Sun size={17} /> : <Moon size={17} />}</button><button className={styles.iconButton} aria-label="Notifications"><Bell size={17} /><i className={styles.notificationDot} /></button><button className={styles.helpButton} aria-label="Help"><CircleHelp size={17} /></button></header>
-        <main className={styles.pageContent}>
+        <main id="main-content" tabIndex={-1} className={styles.pageContent}>
           <Routes>
             <Route path="/" element={<Suspense fallback={<PageSkeleton />}><MarketPages page="overview" assets={liveAssets} selectedAsset={selectedAsset} selectedSymbol={selectedSymbol} setSelected={setSelected} watchlist={watchlist} toggleWatch={toggleWatch} portfolioValue={portfolioValue} pnl={pnl} openPosition={() => setDialog('position')} openWatch={() => setDialog('watch')} /></Suspense>} />
             <Route path="/portfolio" element={<Suspense fallback={<PageSkeleton />}><MarketPages page="portfolio" assets={liveAssets} portfolioValue={portfolioValue} pnl={pnl} openPosition={() => setDialog('position')} removePosition={removePosition} /></Suspense>} />
