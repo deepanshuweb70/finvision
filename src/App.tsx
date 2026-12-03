@@ -92,7 +92,7 @@ function AssetDialog({ mode, assets, watchlist, onClose, onPosition, onWatch }: 
     resolver: zodResolver(assetFormSchema),
     defaultValues: { symbol: initialSymbol, shares: 1, cost: initialAsset?.price ?? 1 },
   })
-  useEffect(() => { dialogRef.current?.querySelector<HTMLElement>('select, input, button')?.focus() }, [])
+  useEffect(() => { const previouslyFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null; dialogRef.current?.querySelector<HTMLElement>('select, input, button')?.focus(); return () => { previouslyFocused?.focus() } }, [])
   const trapFocus = (event: React.KeyboardEvent<HTMLElement>) => {
     if (event.key === 'Escape') { onClose(); return }
     if (event.key !== 'Tab' || !dialogRef.current) return
