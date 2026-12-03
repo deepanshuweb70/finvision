@@ -18,7 +18,7 @@ test('portfolio interactions and themes work, with no serious accessibility viol
   await dialog.getByLabel('Shares').fill('3')
   await dialog.getByLabel('Average cost per share').fill('100')
   await dialog.getByRole('button', { name: 'Save position' }).click()
-  await page.getByRole('link', { name: 'Portfolio' }).click()
+  await page.getByRole('link', { name: 'Portfolio', exact: true }).click()
   await expect(page.getByRole('heading', { name: 'Portfolio', exact: true })).toBeVisible()
   await expect(page.getByRole('row', { name: /AAPL Apple Inc. 27/ })).toBeVisible()
 })

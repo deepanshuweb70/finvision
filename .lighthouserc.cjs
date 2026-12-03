@@ -9,6 +9,7 @@ module.exports = {
       settings: {
         preset: 'desktop',
         throttlingMethod: 'provided',
+        chromeFlags: '--no-sandbox',
       },
     },
     assert: {
